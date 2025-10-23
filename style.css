@@ -1,0 +1,207 @@
+/* ---------- Variables ---------- */
+:root {
+  --bg-dark: #0f1724;
+  --card-dark: rgba(17,24,39,0.85);
+  --glass-border: rgba(255,255,255,0.06);
+  --lav-bg: #fbf7ff;
+  --lav-card: rgba(255,255,255,0.95);
+  --sidebar-width: 18rem;
+  --transition-fast: 0.18s;
+  --transition-medium: 0.22s;
+  --dropdown-bg: #1f2937; /* New dark dropdown bg */
+  --dropdown-text: #f3f4f6;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg-dark);
+  color: #fff;
+  transition: background var(--transition-medium) ease, color var(--transition-medium) ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed;
+  left: 1.5rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: var(--sidebar-width);
+  padding: 18px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(180deg,#7c3aed 0%,#6d28d9 100%);
+  box-shadow: 0 20px 40px rgba(13, 13, 26, 0.6);
+  z-index: 40;
+}
+
+/* Sidebar buttons */
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: 0;
+  color: rgba(255,255,255,0.95);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-fast) ease, background var(--transition-fast) ease;
+}
+.nav-btn:hover { transform: translateX(6px); opacity: 0.98; }
+.nav-btn.active { background: rgba(255,255,255,0.08); box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+
+/* ---------- Main Area ---------- */
+.main-area { margin-left: calc(var(--sidebar-width) + 2rem); padding: 2rem; }
+
+/* ---------- Book Card ---------- */
+.book-card {
+  background: var(--card-dark);
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.6);
+  transition: transform var(--transition-medium) ease, box-shadow var(--transition-medium) ease, border-color var(--transition-medium) ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height: 220px;
+}
+.book-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 45px rgba(99,102,241,0.12);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Book text */
+.book-title { font-weight:700; font-size:1.05rem; margin: 6px 0; color: #fff; }
+.book-sub { font-size:.9rem; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
+
+/* Badge */
+.badge {
+  display:inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg,#ffffff20,#ffffff10);
+  margin-bottom: 12px;
+}
+
+/* Status pill */
+.status-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:.86rem;
+}
+.status-available { background: rgba(16,185,129,0.12); color: #34d399; }
+.status-borrowed  { background: rgba(239,68,68,0.12); color: #fb7185; }
+.status-me       { background: rgba(99,102,241,0.12); color: #a78bfa; }
+
+/* Buttons */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight:700;
+  cursor:pointer;
+  border: 0;
+  transition: transform var(--transition-fast) ease, box-shadow var(--transition-fast) ease;
+}
+.btn-primary { background: linear-gradient(90deg,#6366f1,#7c3aed); color:#fff; }
+.btn-primary:hover { box-shadow: 0 8px 18px rgba(124,58,237,0.18); transform: translateY(-2px); }
+.btn-ghost { background: rgba(255,255,255,0.03); color:#fff; border:1px solid rgba(255,255,255,0.04); }
+.btn-ghost[disabled], .btn-primary[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* History list scrollbar */
+.history-list { max-height: 160px; overflow:auto; margin-top: 8px; padding-right: 6px; }
+.history-list::-webkit-scrollbar { width: 6px; }
+.history-list::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#7c3aed,#6d28d9); border-radius: 6px; }
+
+/* ---------- Modal ---------- */
+#modal { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; z-index: 60; }
+#modal.hidden { display: none; }
+#modal .absolute { position:absolute; inset:0; background: rgba(0,0,0,0.5); }
+
+/* Inputs in modal */
+#modal input { 
+  width:100%; 
+  padding: 12px; 
+  border-radius: 10px; 
+  border: 1px solid #4b5563; 
+  outline: none;
+  color: #f3f4f6;
+  background-color: var(--dropdown-bg);
+}
+
+/* ---------- Dropdowns ---------- */
+#categorySelect,
+#historyDropdown,
+select {
+  background-color: var(--dropdown-bg);
+  color: var(--dropdown-text);
+  border: 1px solid #4b5563;
+  border-radius: 8px;
+  padding: 8px;
+}
+#categorySelect option,
+#historyDropdown option,
+select option {
+  background-color: var(--dropdown-bg);
+  color: var(--dropdown-text);
+}
+
+/* ---------- Light / Lavender Mode ---------- */
+body.light {
+  background: linear-gradient(180deg, var(--lav-bg) 0%, #f3effa 100%);
+  color: #111827;
+}
+body.light .sidebar {
+  background: linear-gradient(180deg,#703da6 0%, #6e37ae 100%);
+  color: #3f185b;
+  box-shadow: 0 10px 30px rgba(99,58,237,0.08);
+}
+body.light .book-card {
+  background: var(--lav-card);
+  border: 1px solid rgba(156,81,250,0.08);
+}
+body.light .book-title { color: #1f1040; }
+body.light .book-sub { color: #4b5563; }
+body.light .badge { background: linear-gradient(90deg,#c084fc,#5b3cba); color: #4b0082; }
+body.light .status-available { background: rgba(16,185,129,0.08); color: #065f46; }
+body.light .status-borrowed  { background: rgba(254,226,226,0.9); color: #991b1b; }
+body.light .status-me       { background: rgba(199,210,254,0.9); color: #3730a3; }
+body.light #categorySelect,
+body.light #historyDropdown,
+body.light #modal input {
+  background-color: #e5e7eb;
+  color: #111827;
+  border: 1px solid #d1d5db;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) { .main-area { margin-left: calc(var(--sidebar-width) + 1rem); padding: 1.25rem; } }
+@media (max-width: 880px) {
+  .main-area { margin-left: 1rem; padding: 1.25rem; }
+  .sidebar { left: 1rem; width: 14rem; top: 1rem; bottom: 1rem; }
+}
+@media (max-width: 640px) {
+  .main-area { margin-left: 0.75rem; padding: 0.75rem; }
+  .sidebar { display: none; }
+}

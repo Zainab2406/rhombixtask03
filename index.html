@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Collaborative Book Library</title>
+
+  <!-- Fonts & Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-900 text-white min-h-screen transition-colors duration-400" id="appBody">
+
+  <!-- Sidebar -->
+  <aside class="sidebar fixed left-6 top-6 bottom-6 w-64 rounded-2xl p-4 flex flex-col justify-between shadow-2xl z-30">
+    <div>
+      <div class="mb-6 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-white">
+            <path d="M4 19.5V5.5A1.5 1.5 0 015.5 4h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 8.5v10a1.5 1.5 0 01-1.5 1.5H6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 12h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-semibold text-lg">Library</div>
+          <div class="text-xs text-white/70">Local demo</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-2">
+        <button id="navLibrary" class="nav-btn active">📚 Library</button>
+        <button id="navHistory" class="nav-btn">🕒 History</button>
+        <button id="openAdd" class="nav-btn">＋ Add Book</button>
+      </nav>
+    </div>
+
+    <div class="mt-4">
+      <div class="mb-3 text-xs text-white/70">Your Name</div>
+      <div class="flex items-center gap-2">
+        <button id="userNameBtn" class="w-full text-left p-2 rounded-md bg-white/5 font-mono">You</button>
+        <button id="themeToggle" class="p-2 rounded-md bg-white/6">🌙</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-area ml-[18rem] p-8">
+    <header class="max-w-7xl">
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6">
+        <h1 class="text-3xl font-bold">Collaborative <span class="text-indigo-400">Book Library</span></h1>
+        <div class="ml-auto flex items-center gap-4">
+          <input id="searchTerm" placeholder="Search by title or author..." class="p-3 rounded-lg bg-white/5 placeholder-white/50 text-white outline-none w-72" />
+          <select id="categorySelect" class="p-3 rounded-lg bg-white/5 text-white">
+            <option>All</option>
+          </select>
+          <div class="text-sm text-white/70">Status: <span id="statusMessage" class="ml-2">Initializing…</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Books Grid -->
+    <main class="max-w-7xl">
+      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative w-[92%] max-w-md bg-white/95 dark:bg-[#0b1220] rounded-xl p-6 shadow-2xl">
+      <h3 class="text-lg font-semibold mb-3 text-gray-900 dark:text-white">Add New Book</h3>
+      <input id="newTitle" class="w-full p-3 rounded-lg mb-3 border border-gray-200" placeholder="Title" />
+      <input id="newAuthor" class="w-full p-3 rounded-lg mb-3 border border-gray-200" placeholder="Author" />
+      <input id="newCategory" class="w-full p-3 rounded-lg mb-4 border border-gray-200" placeholder="Category (e.g. Sci-Fi)" />
+      <div class="flex justify-end gap-3">
+        <button id="cancelAdd" class="px-4 py-2 rounded-md bg-gray-200">Cancel</button>
+        <button id="saveAdd" class="px-4 py-2 rounded-md bg-indigo-600 text-white">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
